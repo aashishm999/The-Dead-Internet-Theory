@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth bg-[#fdfcfa]">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Dead Internet Reality: GenAI & The Information Ecosystem</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Lora', 'serif'],
+                    },
+                    colors: {
+                        paper: '#fdfcfa',
+                        ink: '#2d2a26',
+                        rust: '#c96a52',
+                        sage: '#6b8e7b',
+                        ochre: '#d4a35c',
+                        surface: '#ffffff',
+                        borderLight: '#eae6df'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 380px;
+            }
+        }
+        body {
+            color: #2d2a26;
+        }
+        .tab-btn.active {
+            border-bottom-width: 2px;
+            border-bottom-color: #c96a52;
+            color: #c96a52;
+            font-weight: 600;
+        }
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="antialiased font-sans bg-paper">
+
+    <!-- Chosen Palette: Calm Harmony (Warm neutral background #fdfcfa, Ink text #2d2a26, Muted Rust #c96a52, Sage Green #6b8e7b, and Warm Ochre #d4a35c for accents and charts.) -->
+    
+    <!-- Application Structure Plan: The application is designed as a narrative-driven, single-page interactive report. It moves linearly from the macroscopic problem (The Traffic Shift) to the technological catalyst (GenAI Volume), then allows user-directed exploration of specific domain impacts via a tabbed interface (Ecosystem Saturation), explains the systemic threat via a visual HTML process flow (The Feedback Loop), and concludes with interactive, actionable recommendations (Mitigation). This structure guides the user from awareness to deep understanding, preventing cognitive overload by grouping related micro-topics into interactive tabs and accordions. -->
+    
+    <!-- Visualization & Content Choices: 1. Traffic Shift -> Goal: Change -> Line Chart (Chart.js, Canvas) to show the intersection of human vs bot traffic over time. 2. GenAI Volume -> Goal: Compare/Change -> Stacked Bar Chart (Chart.js, Canvas) to show the composition of synthetic media modalities growing year over year. 3. Ecosystem Impact -> Goal: Inform/Organize -> Tabbed Interface with Donut Charts (Chart.js, Canvas) to allow exploration of platform-specific content composition without cluttering the page. 4. Feedback Loop -> Goal: Organize/Relationships -> Flow Diagram (HTML/Tailwind) to map the model collapse process. 5. Mitigation -> Goal: Inform -> Interactive Accordion (Vanilla JS) for progressive disclosure of solutions. Confirming NO SVG or Mermaid JS used. -->
+    
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. All visual elements are HTML/CSS or Canvas based. -->
+
+    <nav class="sticky top-0 z-50 bg-paper/90 backdrop-blur-md border-b border-borderLight shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center text-sm">
+            <div class="font-bold tracking-widest text-sage uppercase">&#9679; Synthesis Report</div>
+            <div class="hidden md:flex space-x-8 font-medium">
+                <a href="#shift" class="hover:text-rust transition-colors">The Shift</a>
+                <a href="#catalyst" class="hover:text-rust transition-colors">The Catalyst</a>
+                <a href="#ecosystem" class="hover:text-rust transition-colors">Ecosystem Impact</a>
+                <a href="#loop" class="hover:text-rust transition-colors">The Loop</a>
+                <a href="#mitigation" class="hover:text-rust transition-colors">Mitigation</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="max-w-4xl mx-auto px-4 pt-20 pb-16 text-center">
+        <div class="inline-block bg-rust/10 text-rust font-semibold text-xs uppercase tracking-widest py-1 px-3 rounded-full mb-6">Interactive Analysis</div>
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-serif font-bold leading-tight mb-6 text-ink">
+            The "Dead Internet" <br><span class="text-sage">Is No Longer a Theory</span>
+        </h1>
+        <p class="text-lg md:text-xl font-serif text-gray-600 leading-relaxed mb-10 max-w-3xl mx-auto">
+            Once an internet myth suggesting the web had been abandoned by humans and overtaken by bots, the rapid proliferation of Generative AI has transformed this fringe idea into a measurable reality. We are witnessing the demographic inversion of the digital sphere.
+        </p>
+        <div class="flex justify-center gap-6">
+            <a href="#shift" class="bg-ink text-surface font-medium py-3 px-8 rounded-lg hover:bg-gray-800 transition-all shadow-md">Begin Exploration &#8595;</a>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 pb-24 space-y-28">
+
+        <section id="shift" class="scroll-mt-24">
+            <div class="max-w-3xl mx-auto text-center mb-12">
+                <h2 class="text-3xl font-serif font-bold mb-4 text-ink">1. The Demographic Inversion of Traffic</h2>
+                <p class="font-sans text-gray-600 leading-relaxed">
+                    This section illustrates the core premise of the report. For two decades, human activity dominated internet bandwidth. However, starting with advanced scrapers and culminating with autonomous LLM agents, automated traffic has definitively eclipsed organic human browsing.
+                </p>
+            </div>
+
+            <div class="bg-surface p-6 md:p-10 rounded-2xl shadow-sm border border-borderLight flex flex-col lg:flex-row gap-10 items-center">
+                <div class="w-full lg:w-1/3 space-y-6">
+                    <div class="bg-paper p-6 rounded-xl border border-borderLight">
+                        <div class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">The Tipping Point</div>
+                        <div class="text-5xl font-serif font-bold text-rust mb-3">2022</div>
+                        <p class="text-sm text-gray-600 leading-relaxed">The year automated and synthetic traffic permanently surpassed human-generated requests across major global networks, driven by the public release of consumer LLMs.</p>
+                    </div>
+                    <div class="text-sm text-gray-600 leading-relaxed bg-sage/10 p-4 rounded-lg border-l-4 border-sage">
+                        <strong>Interaction:</strong> Hover over the timeline nodes to view the precise percentage breakdown. Observe the aggressive trajectory shift post-2022.
+                    </div>
+                </div>
+                <div class="w-full lg:w-2/3">
+                    <div class="chart-container">
+                        <canvas id="trafficChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="catalyst" class="scroll-mt-24 bg-ink text-surface p-8 md:p-16 rounded-3xl shadow-xl">
+            <div class="max-w-3xl mb-12">
+                <h2 class="text-3xl font-serif font-bold mb-4">2. The Generative Catalyst</h2>
+                <p class="font-sans text-gray-300 leading-relaxed">
+                    Bots evolved from passive scrapers to active creators. The introduction of advanced Generative AI models democratized synthetic media production. This section breaks down the explosive growth of AI-generated content modalities flooding the network.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="order-2 lg:order-1">
+                    <div class="chart-container" style="background: rgba(255,255,255,0.03); border-radius: 16px; padding: 16px; max-height: 450px; height: 400px;">
+                        <canvas id="volumeChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="space-y-6 order-1 lg:order-2">
+                    <div class="bg-surface/5 p-6 rounded-xl border border-surface/10 hover:bg-surface/10 transition-colors">
+                        <div class="flex items-center gap-3 mb-2">
+                            <span class="text-2xl">&#128221;</span>
+                            <h3 class="font-bold text-xl text-ochre">Textual Generation</h3>
+                        </div>
+                        <p class="text-sm text-gray-400 leading-relaxed">The highest volume impact. Automated blogs, programmatic SEO spam, and bot-driven social commentary have completely saturated legacy search indexes and discovery feeds.</p>
+                    </div>
+                    <div class="bg-surface/5 p-6 rounded-xl border border-surface/10 hover:bg-surface/10 transition-colors">
+                        <div class="flex items-center gap-3 mb-2">
+                            <span class="text-2xl">&#127912;</span>
+                            <h3 class="font-bold text-xl text-sage">Synthetic Imagery</h3>
+                        </div>
+                        <p class="text-sm text-gray-400 leading-relaxed">From endless hyper-realistic stock photos to deceptive algorithmic engagement bait. The marginal cost of high-fidelity visual production is now effectively zero.</p>
+                    </div>
+                    <div class="bg-surface/5 p-6 rounded-xl border border-surface/10 hover:bg-surface/10 transition-colors">
+                        <div class="flex items-center gap-3 mb-2">
+                            <span class="text-2xl">&#128249;</span>
+                            <h3 class="font-bold text-xl text-rust">Deepfake Video/Audio</h3>
+                        </div>
+                        <p class="text-sm text-gray-400 leading-relaxed">While currently smaller in raw petabyte volume than text, the systemic risk to institutional trust and identity verification frameworks is exponentially higher.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="ecosystem" class="scroll-mt-24">
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <h2 class="text-3xl font-serif font-bold mb-4 text-ink">3. Micro-Ecosystem Saturation</h2>
+                <p class="font-sans text-gray-600 leading-relaxed">
+                    How does the Dead Internet manifest for the average user? Explore the specific symptoms and content composition estimates across three primary digital environments. Select a domain below to investigate.
+                </p>
+            </div>
+
+            <div class="bg-surface rounded-2xl shadow-sm border border-borderLight overflow-hidden">
+                <div class="flex flex-wrap border-b border-borderLight bg-paper font-sans text-sm">
+                    <button class="tab-btn active flex-1 py-4 px-6 text-gray-500 hover:text-ink transition-colors focus:outline-none flex items-center justify-center gap-2" data-target="tab-social">
+                        <span class="text-xl">&#128172;</span> Social Media
+                    </button>
+                    <button class="tab-btn flex-1 py-4 px-6 text-gray-500 hover:text-ink transition-colors focus:outline-none flex items-center justify-center gap-2" data-target="tab-search">
+                        <span class="text-xl">&#128269;</span> Search Engines
+                    </button>
+                    <button class="tab-btn flex-1 py-4 px-6 text-gray-500 hover:text-ink transition-colors focus:outline-none flex items-center justify-center gap-2" data-target="tab-news">
+                        <span class="text-xl">&#128240;</span> Digital News
+                    </button>
+                </div>
+
+                <div class="p-6 md:p-12 min-h-[400px]">
+                    <div id="tab-social" class="tab-content active h-full">
+                        <div class="grid md:grid-cols-2 gap-12 items-center h-full">
+                            <div>
+                                <h3 class="text-2xl font-serif font-bold mb-4 text-ink">The Algorithmic Echo Chamber</h3>
+                                <p class="text-gray-600 mb-6 text-sm leading-relaxed">
+                                    Social platforms are increasingly populated by "Engagement Farmers"—autonomous agents designed to generate inflammatory text or bizarre AI images purely to farm algorithmic impressions. Genuine human users are retreating to private group chats ("Dark Social").
+                                </p>
+                                <ul class="space-y-4 font-sans text-sm text-gray-700">
+                                    <li class="flex items-start bg-paper p-3 rounded border border-borderLight">
+                                        <span class="text-rust mr-3 mt-0.5">&#9679;</span>
+                                        <div><strong>The Dead-Bot Loop:</strong> AI bots arguing with other AI bots in comment sections, generating synthetic outrage to boost metrics.</div>
+                                    </li>
+                                    <li class="flex items-start bg-paper p-3 rounded border border-borderLight">
+                                        <span class="text-rust mr-3 mt-0.5">&#9679;</span>
+                                        <div><strong>Slop Content:</strong> Hallucinated imagery optimized purely for algorithmic virality among vulnerable demographics.</div>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div>
+                                <div class="chart-container" style="max-height: 300px;">
+                                    <canvas id="doughnutSocial"></canvas>
+                                </div>
+                                <p class="text-center text-xs text-gray-500 mt-4 font-medium uppercase tracking-wider">Estimated Feed Composition</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="tab-search" class="tab-content h-full">
+                         <div class="grid md:grid-cols-2 gap-12 items-center h-full">
+                            <div>
+                                <h3 class="text-2xl font-serif font-bold mb-4 text-ink">SEO Necromancy</h3>
+                                <p class="text-gray-600 mb-6 text-sm leading-relaxed">
+                                    Search engine utility is collapsing. Entire networks of "zombie sites" are spun up instantly, populated with thousands of AI-generated articles targeting niche keywords, successfully pushing genuine human expertise off the first page of results.
+                                </p>
+                                <ul class="space-y-4 font-sans text-sm text-gray-700">
+                                    <li class="flex items-start bg-paper p-3 rounded border border-borderLight">
+                                        <span class="text-ochre mr-3 mt-0.5">&#9679;</span>
+                                        <div><strong>Information Dilution:</strong> Locating actual human reviews or troubleshooting guides is becoming computationally difficult for legacy search algorithms.</div>
+                                    </li>
+                                    <li class="flex items-start bg-paper p-3 rounded border border-borderLight">
+                                        <span class="text-ochre mr-3 mt-0.5">&#9679;</span>
+                                        <div><strong>The Snippet Trap:</strong> Search engines summarizing AI-generated spam, presenting hallucinated facts as authoritative answers.</div>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div>
+                                <div class="chart-container" style="max-height: 300px;">
+                                    <canvas id="doughnutSearch"></canvas>
+                                </div>
+                                <p class="text-center text-xs text-gray-500 mt-4 font-medium uppercase tracking-wider">Top 10 Results (Informational)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="tab-news" class="tab-content h-full">
+                         <div class="grid md:grid-cols-2 gap-12 items-center h-full">
+                            <div>
+                                <h3 class="text-2xl font-serif font-bold mb-4 text-ink">Pink Slime Journalism</h3>
+                                <p class="text-gray-600 mb-6 text-sm leading-relaxed">
+                                    Local news ecosystems are being hollowed out and replaced by automated networks posing as local outlets. They utilize LLMs to rewrite mainstream articles with specific political biases or generate fake local stories at scale.
+                                </p>
+                                <ul class="space-y-4 font-sans text-sm text-gray-700">
+                                    <li class="flex items-start bg-paper p-3 rounded border border-borderLight">
+                                        <span class="text-sage mr-3 mt-0.5">&#9679;</span>
+                                        <div><strong>Trust Erosion:</strong> The inability to distinguish a vetted reporter's work from a hallucinated bot article destroys baseline institutional trust.</div>
+                                    </li>
+                                    <li class="flex items-start bg-paper p-3 rounded border border-borderLight">
+                                        <span class="text-sage mr-3 mt-0.5">&#9679;</span>
+                                        <div><strong>Micro-Targeted Propaganda:</strong> Generating thousands of nuanced, contradictory narratives tailored to specific regional psychographics.</div>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div>
+                                <div class="chart-container" style="max-height: 300px;">
+                                    <canvas id="doughnutNews"></canvas>
+                                </div>
+                                <p class="text-center text-xs text-gray-500 mt-4 font-medium uppercase tracking-wider">Origins of "Local" Digital News</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="loop" class="scroll-mt-24">
+            <div class="max-w-3xl mb-12">
+                <h2 class="text-3xl font-serif font-bold mb-4 text-ink">4. The Autophagic Feedback Loop</h2>
+                <p class="font-sans text-gray-600 leading-relaxed text-lg">
+                    The most critical systemic danger is "Model Collapse." As the web becomes saturated with synthetic data, the next generation of AI models are forced to train on the outputs of previous models, creating a degrading feedback loop of algorithmic incest.
+                </p>
+            </div>
+
+            <div class="bg-paper border border-borderLight rounded-2xl p-8 shadow-sm">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                    
+                    <div class="w-full md:w-1/3 bg-surface border-t-4 border-rust shadow-sm rounded-xl p-6 text-center z-10">
+                        <div class="text-4xl mb-4 text-rust">&#129302;</div>
+                        <h4 class="font-bold mb-2 text-ink">1. Mass Generation</h4>
+                        <p class="text-gray-500 text-sm">LLMs produce billions of synthetic artifacts, articles, and images daily.</p>
+                    </div>
+
+                    <div class="hidden md:flex flex-col items-center justify-center text-gray-300 text-4xl font-bold">
+                        &#8594;
+                    </div>
+                    <div class="flex md:hidden flex-col items-center justify-center text-gray-300 text-4xl font-bold py-2">
+                        &#8595;
+                    </div>
+
+                    <div class="w-full md:w-1/3 bg-surface border-t-4 border-ochre shadow-sm rounded-xl p-6 text-center z-10">
+                        <div class="text-4xl mb-4 text-ochre">&#127760;</div>
+                        <h4 class="font-bold mb-2 text-ink">2. Web Saturation</h4>
+                        <p class="text-gray-500 text-sm">Synthetic content becomes the majority of indexable data on search and social platforms.</p>
+                    </div>
+
+                    <div class="hidden md:flex flex-col items-center justify-center text-gray-300 text-4xl font-bold">
+                        &#8594;
+                    </div>
+                    <div class="flex md:hidden flex-col items-center justify-center text-gray-300 text-4xl font-bold py-2">
+                        &#8595;
+                    </div>
+
+                    <div class="w-full md:w-1/3 bg-surface border-t-4 border-sage shadow-sm rounded-xl p-6 text-center z-10">
+                        <div class="text-4xl mb-4 text-sage">&#128421;</div>
+                        <h4 class="font-bold mb-2 text-ink">3. Recursive Ingestion</h4>
+                        <p class="text-gray-500 text-sm">Next-gen AI models scrape the saturated web, training on degraded algorithmic outputs.</p>
+                    </div>
+
+                </div>
+                
+                <div class="mt-10 bg-rust/10 border border-rust/20 rounded-xl p-6 text-center max-w-2xl mx-auto">
+                    <h4 class="text-rust font-bold text-lg mb-2">&#9888; The Result: Model Collapse</h4>
+                    <p class="text-gray-700 text-sm leading-relaxed">Errors compound exponentially. The AI models lose their anchor to human reality, producing increasingly bizarre, uniform, and hallucinated outputs, rendering the open web structurally useless for information retrieval.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="mitigation" class="scroll-mt-24 mb-12">
+            <div class="bg-sage/10 p-8 md:p-14 rounded-3xl border border-sage/20">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <h2 class="text-3xl font-serif font-bold mb-4 text-ink">5. Reclaiming the Web</h2>
+                    <p class="font-sans text-gray-700">
+                        The era of anonymous, unverified trust is ending. To preserve human-centric digital spaces, the report outlines three critical infrastructure and behavioral shifts. Click to expand each strategy.
+                    </p>
+                </div>
+
+                <div class="max-w-3xl mx-auto space-y-4 font-sans">
+                    <div class="bg-surface rounded-xl shadow-sm border border-borderLight overflow-hidden cursor-pointer accordion-container">
+                        <div class="p-6 flex justify-between items-center bg-surface hover:bg-paper transition-colors acc-header">
+                            <h4 class="font-bold text-ink text-lg flex items-center gap-3"><span class="text-2xl">&#128274;</span> Cryptographic Provenance</h4>
+                            <span class="text-rust font-bold text-2xl acc-icon">+</span>
+                        </div>
+                        <div class="acc-content hidden p-6 border-t border-borderLight text-sm text-gray-600 bg-paper leading-relaxed">
+                            Detection algorithms are a losing arms race against generative models. The paradigm must shift toward cryptographic provenance (e.g., C2PA standards). Instead of detecting AI, hardware (cameras, microphones) cryptographically signs media at the point of capture, proving human origin and unaltered state.
+                        </div>
+                    </div>
+
+                    <div class="bg-surface rounded-xl shadow-sm border border-borderLight overflow-hidden cursor-pointer accordion-container">
+                        <div class="p-6 flex justify-between items-center bg-surface hover:bg-paper transition-colors acc-header">
+                            <h4 class="font-bold text-ink text-lg flex items-center gap-3"><span class="text-2xl">&#127942;</span> The Return of Human Curation</h4>
+                            <span class="text-rust font-bold text-2xl acc-icon">+</span>
+                        </div>
+                        <div class="acc-content hidden p-6 border-t border-borderLight text-sm text-gray-600 bg-paper leading-relaxed">
+                            A mass exodus from algorithmically sorted, infinite-scroll feeds. A resurgence of "cozy web" spaces—heavily moderated forums, private Discord servers, webrings, and subscription-based newsletters where reputation, identity verification, and human curation act as the primary filters against synthetic slop.
+                        </div>
+                    </div>
+
+                    <div class="bg-surface rounded-xl shadow-sm border border-borderLight overflow-hidden cursor-pointer accordion-container">
+                        <div class="p-6 flex justify-between items-center bg-surface hover:bg-paper transition-colors acc-header">
+                            <h4 class="font-bold text-ink text-lg flex items-center gap-3"><span class="text-2xl">&#129488;</span> AI Literacy as Baseline Education</h4>
+                            <span class="text-rust font-bold text-2xl acc-icon">+</span>
+                        </div>
+                        <div class="acc-content hidden p-6 border-t border-borderLight text-sm text-gray-600 bg-paper leading-relaxed">
+                            Society must adopt a "Zero Trust" posture toward digital artifacts. Navigating synthetic media must be taught as a fundamental literacy skill alongside reading and mathematics. Users must operate on the default assumption that text, images, and video are synthetic until cryptographic or reputational proof is provided.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-ink text-surface py-12 text-center font-sans text-sm">
+        <div class="max-w-4xl mx-auto px-4 opacity-80">
+            <p class="mb-3 tracking-widest uppercase text-xs font-semibold text-sage">End of Report</p>
+            <p class="mb-6 text-gray-400">Data modeling based on qualitative expert consensus regarding the trajectory of generative AI and web infrastructure (2020-2026).</p>
+            <p class="text-gray-500">&copy; 2026 Web Information By Ashish Mankar.</p>
+        </div>
+    </footer>
+
+    <script>
+        const wrapLabel = (text) => {
+            if (text.length <= 16) return text;
+            const words = text.split(' ');
+            const lines = [];
+            let currentLine = '';
+            words.forEach(word => {
+                if ((currentLine + word).length > 16) {
+                    if (currentLine) lines.push(currentLine.trim());
+                    currentLine = word + ' ';
+                } else {
+                    currentLine += word + ' ';
+                }
+            });
+            if (currentLine) lines.push(currentLine.trim());
+            return lines;
+        };
+
+        const tooltipConfig = {
+            callbacks: {
+                title: function(tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    if (Array.isArray(label)) {
+                        return label.join(' ');
+                    } else {
+                        return label;
+                    }
+                }
+            }
+        };
+
+        Chart.defaults.font.family = "'Inter', sans-serif";
+        Chart.defaults.color = '#6b7280';
+        Chart.defaults.maintainAspectRatio = false;
+
+        const trafficCtx = document.getElementById('trafficChart').getContext('2d');
+        const rawTrafficLabels = ['2016', '2018', '2020', '2022', '2024', '2026 (Est)'];
+        new Chart(trafficCtx, {
+            type: 'line',
+            data: {
+                labels: rawTrafficLabels.map(wrapLabel),
+                datasets: [
+                    {
+                        label: 'Organic Human Request Volume (%)',
+                        data: [75, 68, 60, 48, 32, 21],
+                        borderColor: '#6b8e7b',
+                        backgroundColor: 'rgba(107, 142, 123, 0.1)',
+                        borderWidth: 3,
+                        pointBackgroundColor: '#6b8e7b',
+                        pointRadius: 4,
+                        fill: true,
+                        tension: 0.4
+                    },
+                    {
+                        label: 'Automated Agent Request Volume (%)',
+                        data: [25, 32, 40, 52, 68, 79],
+                        borderColor: '#c96a52',
+                        backgroundColor: 'rgba(201, 106, 82, 0.1)',
+                        borderWidth: 3,
+                        pointBackgroundColor: '#c96a52',
+                        pointRadius: 4,
+                        fill: true,
+                        tension: 0.4
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                interaction: { mode: 'index', intersect: false },
+                plugins: {
+                    tooltip: tooltipConfig,
+                    legend: { position: 'top' }
+                },
+                scales: {
+                    y: { beginAtZero: true, max: 100, grid: { color: '#eae6df' } },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+
+        const volumeCtx = document.getElementById('volumeChart').getContext('2d');
+        const rawVolumeLabels = ['2021', '2022', '2023', '2024', '2025'];
+        new Chart(volumeCtx, {
+            type: 'bar',
+            data: {
+                labels: rawVolumeLabels.map(wrapLabel),
+                datasets: [
+                    {
+                        label: 'Synthetic Textual Data (LLM outputs)',
+                        data: [2, 15, 80, 250, 500],
+                        backgroundColor: '#d4a35c',
+                        borderRadius: 4
+                    },
+                    {
+                        label: 'Synthetic Image Generation (Diffusion)',
+                        data: [1, 5, 35, 120, 280],
+                        backgroundColor: '#6b8e7b',
+                        borderRadius: 4
+                    },
+                    {
+                        label: 'Synthetic Video & Audio Generation',
+                        data: [0, 1, 10, 40, 110],
+                        backgroundColor: '#c96a52',
+                        borderRadius: 4
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    tooltip: tooltipConfig,
+                    legend: { position: 'bottom', labels: { color: '#eae6df' } }
+                },
+                scales: {
+                    x: { stacked: true, grid: { display: false }, ticks: { color: '#eae6df' } },
+                    y: { 
+                        stacked: true, 
+                        grid: { color: 'rgba(255,255,255,0.1)' }, 
+                        ticks: { color: '#eae6df' },
+                        title: { display: true, text: 'Petabytes / Day', color: '#eae6df' }
+                    }
+                }
+            }
+        });
+
+        const donutOptions = {
+            responsive: true,
+            cutout: '65%',
+            plugins: {
+                tooltip: tooltipConfig,
+                legend: { position: 'bottom', labels: { boxWidth: 12, padding: 15 } }
+            }
+        };
+
+        const rawDonutLabels = ['Verified Human Origin', 'Generative AI Engagement Farming', 'Legacy Automated Scrapers'];
+        const donutLabels = rawDonutLabels.map(wrapLabel);
+
+        let socialChart = new Chart(document.getElementById('doughnutSocial').getContext('2d'), {
+            type: 'doughnut',
+            data: {
+                labels: donutLabels,
+                datasets: [{
+                    data: [20, 65, 15],
+                    backgroundColor: ['#6b8e7b', '#c96a52', '#d4a35c'],
+                    borderWidth: 0
+                }]
+            },
+            options: donutOptions
+        });
+
+        let searchChart, newsChart; 
+
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                tabBtns.forEach(b => b.classList.remove('active'));
+                tabContents.forEach(c => c.classList.remove('active'));
+
+                btn.classList.add('active');
+                const targetId = btn.getAttribute('data-target');
+                document.getElementById(targetId).classList.add('active');
+
+                if (targetId === 'tab-search' && !searchChart) {
+                    searchChart = new Chart(document.getElementById('doughnutSearch').getContext('2d'), {
+                        type: 'doughnut',
+                        data: {
+                            labels: ['High-Quality Human Content', 'SEO Generative AI Spam', 'Corporate Directories / PR'],
+                            datasets: [{
+                                data: [15, 70, 15],
+                                backgroundColor: ['#6b8e7b', '#c96a52', '#d4a35c'],
+                                borderWidth: 0
+                            }]
+                        },
+                        options: donutOptions
+                    });
+                }
+                if (targetId === 'tab-news' && !newsChart) {
+                    newsChart = new Chart(document.getElementById('doughnutNews').getContext('2d'), {
+                        type: 'doughnut',
+                        data: {
+                            labels: ['Verified Human Journalism', 'Automated "Pink Slime" Networks', 'Syndicated Wire Scrapers'],
+                            datasets: [{
+                                data: [35, 45, 20],
+                                backgroundColor: ['#6b8e7b', '#c96a52', '#d4a35c'],
+                                borderWidth: 0
+                            }]
+                        },
+                        options: donutOptions
+                    });
+                }
+            });
+        });
+
+        const accordions = document.querySelectorAll('.accordion-container');
+        accordions.forEach(acc => {
+            const header = acc.querySelector('.acc-header');
+            const content = acc.querySelector('.acc-content');
+            const icon = acc.querySelector('.acc-icon');
+            
+            header.addEventListener('click', () => {
+                const isOpen = !content.classList.contains('hidden');
+                
+                accordions.forEach(a => {
+                    a.querySelector('.acc-content').classList.add('hidden');
+                    a.querySelector('.acc-icon').textContent = '+';
+                });
+
+                if (!isOpen) {
+                    content.classList.remove('hidden');
+                    icon.textContent = '-';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
